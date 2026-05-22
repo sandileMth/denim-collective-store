@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denim Collective - Presentation Catalog</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="jeans-style.css">
+</head>
+<body>
+
+    <button type="button" id="cart-icon-btn" aria-label="Open Cart">
+        🛒 <span id="cart-count">0</span>
+    </button>
+
+    <div id="cart-sidebar" class="cart-closed">
+        <div class="cart-header">
+            <h2>Your Selection</h2>
+            <button type="button" id="close-cart-btn">&times;</button>
+        </div>
+        
+        <div id="cart-items-container">
+            <p class="empty-msg">Your selection is empty.</p>
+        </div>
+
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Total Est:</span>
+                <span id="cart-total-price">R0.00</span>
+            </div>
+            <button type="button" class="checkout-btn" id="checkout-trigger-btn">Proceed to Inquiry</button>
+        </div>
+    </div>
+
+    <div class="catalog-wrapper">
+        
+        <header class="catalog-header">
+            <span class="brand-sub">Premium Core Collection</span>
+            <h1>The Denim Collective</h1>
+            <p class="catalog-intro">A presentation concept highlighting structural fits, premium raw washes, and minimal essential utility layout design.</p>
+        </header>
+
+        <main class="products-grid">
+            
+            <article class="product-card">
+                <div class="product-image-frame">
+                    <img src="indigo.jpg" alt="Classic Indigo Slim Fit Jeans">
+                </div>
+                <div class="product-info">
+                    <div class="product-meta">
+                        <h3>Classic Indigo</h3>
+                        <span class="product-tag">Slim Fit</span>
+                    </div>
+                    <p class="product-desc">Raw Japanese selvedge denim featuring a tailored silhouette with a clean standard mid-rise waist profile alignment.</p>
+                    
+                    <div class="interactive-controls">
+                        <div class="select-group">
+                            <label for="size-indigo">Select Fit Size</label>
+                            <select id="size-indigo" class="size-dropdown">
+                                <option value="30">Size 30 — In Stock</option>
+                                <option value="32">Size 32 — In Stock</option>
+                                <option value="34">Size 34 — Low Stock</option>
+                                <option value="36">Size 36 — In Stock</option>
+                            </select>
+                        </div>
+                        <button type="button" class="action-btn add-to-cart" data-name="Classic Indigo" data-price="1200">Add to Selection</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Pair 2:  -->
+            <article class="product-card">
+                <div class="product-image-frame">
+                    <img src="charcoal.jpg" alt="Vintage Charcoal Straight Cut Jeans">
+                </div>
+                <div class="product-info">
+                    <div class="product-meta">
+                        <h3>Vintage Charcoal</h3>
+                        <span class="product-tag">Straight Cut</span>
+                    </div>
+                    <p class="product-desc">Washed charcoal stone-milled finish offering a relaxed thigh spacing layout while maintaining architectural drape boundaries.</p>
+                    
+                    <div class="interactive-controls">
+                        <div class="select-group">
+                            <label for="size-charcoal">Select Fit Size</label>
+                            <select id="size-charcoal" class="size-dropdown">
+                                <option value="30">Size 30 — In Stock</option>
+                                <option value="32">Size 32 — Low Stock</option>
+                                <option value="34">Size 34 — In Stock</option>
+                                <option value="36">Size 36 — Out of Stock</option>
+                            </select>
+                        </div>
+                        <button type="button" class="action-btn add-to-cart" data-name="Vintage Charcoal" data-price="1350">Add to Selection</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-image-frame">
+                    <img src="onyx.jpg" alt="Minimalist Onyx Tapered Jeans">
+                </div>
+                <div class="product-info">
+                    <div class="product-meta">
+                        <h3>Minimalist Onyx</h3>
+                        <span class="product-tag">Tapered Fit</span>
+                    </div>
+                    <p class="product-desc">Deep stay-black double-dyed composition tailored perfectly down to the ankle for streamlined footwear styling integration.</p>
+                    
+                    <div class="interactive-controls">
+                        <div class="select-group">
+                            <label for="size-onyx">Select Fit Size</label>
+                            <select id="size-onyx" class="size-dropdown">
+                                <option value="30">Size 30 — In Stock</option>
+                                <option value="32">Size 32 — In Stock</option>
+                                <option value="34">Size 34 — In Stock</option>
+                                <option value="36">Size 36 — Low Stock</option>
+                            </select>
+                        </div>
+                        <button type="button" class="action-btn add-to-cart" data-name="Minimalist Onyx" data-price="1400">Add to Selection</button>
+                    </div>
+                </div>
+            </article>
+
+        </main>
+        
+    </div>
+
+    <script>
+        const cartIconBtn = document.getElementById('cart-icon-btn');
+        const closeCartBtn = document.getElementById('close-cart-btn');
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+        const cartItemsContainer = document.getElementById('cart-items-container');
+        const cartCountDisplay = document.getElementById('cart-count');
+        const cartTotalDisplay = document.getElementById('cart-total-price');
+
+        let cart = [];
+
+        cartIconBtn.addEventListener('click', () => cartSidebar.classList.remove('cart-closed'));
+        closeCartBtn.addEventListener('click', () => cartSidebar.classList.add('cart-closed'));
+
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                const name = button.getAttribute('data-name');
+                const price = parseFloat(button.getAttribute('data-price'));
+                
+                const selectElement = button.closest('.interactive-controls').querySelector('.size-dropdown');
+                const selectedSize = selectElement.value;
+
+                const itemKey = `${name}-${selectedSize}`;
+                
+                const existingItem = cart.find(item => item.key === itemKey);
+
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({ key: itemKey, name: name, size: selectedSize, price: price, quantity: 1 });
+                }
+
+                updateCartUI();
+                cartSidebar.classList.remove('cart-closed'); 
+            });
+        });
+
+        function updateCartUI() {
+            cartItemsContainer.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="empty-msg">Your selection is empty.</p>';
+                cartCountDisplay.textContent = '0';
+                cartTotalDisplay.textContent = 'R0.00';
+                return;
+            }
+
+            let totalCount = 0;
+            let totalPrice = 0;
+
+            cart.forEach((item, index) => {
+                totalCount += item.quantity;
+                totalPrice += (item.price * item.quantity);
+
+                const itemRow = document.createElement('div');
+                itemRow.classList.add('cart-item-row');
+                itemRow.innerHTML = `
+                    <div class="item-details">
+                        <h4>${item.name}</h4>
+                        <p>Size: ${item.size} × ${item.quantity}</p>
+                        <span>R${(item.price * item.quantity).toFixed(2)}</span>
+                    </div>
+                    <button type="button" class="remove-item-btn" onclick="removeItem(${index})">&times;</button>
+                `;
+                cartItemsContainer.appendChild(itemRow);
+            });
+
+            cartCountDisplay.textContent = totalCount;
+            cartTotalDisplay.textContent = `R${totalPrice.toFixed(2)}`;
+        }
+
+        window.removeItem = function(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        };
+document.getElementById('checkout-trigger-btn').addEventListener('click', () => {
+    if (cart.length === 0) {
+        alert("Your selection is empty! Add a pair of jeans before checking out.");
+        return;
+    }
+    localStorage.setItem('presentationCart', JSON.stringify(cart));
+    window.location.href = 'checkout.html';
+});
+
+    </script>
+</body>

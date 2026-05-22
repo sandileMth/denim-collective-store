@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Presentation Inquiry</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="jeans-style.css">
+</head>
+<body>
+
+    <div class="checkout-wrapper">
+        
+        <header class="checkout-header">
+            <a href="index.html" class="back-link">← Return to Catalog</a>
+            <h1>Inquiry Overview</h1>
+        </header>
+
+        <div class="checkout-grid">
+            
+            <section class="summary-panel">
+                <h2>Review Selection</h2>
+                <div id="checkout-items-list">
+                </div>
+                <div class="checkout-total-row">
+                    <span>Estimated Total:</span>
+                    <span id="checkout-final-total">R0.00</span>
+                </div>
+            </section>
+
+            <section class="checkout-form-panel">
+                <h2>Client Details</h2>
+                <p class="form-instructions">Submit your fit details below to complete this concept catalog presentation.</p>
+                
+<form action="https://payfast.co.za" method="post" id="payment-form">
+    <input type="hidden" name="merchant_id" value="10000100">
+    <input type="hidden" name="merchant_key" value="46f0cd694581a">
+    
+    <input type="hidden" name="return_url" value="https://amplifyapp.com">
+    <input type="hidden" name="cancel_url" value="https://amplifyapp.com">
+
+    <input type="hidden" name="m_payment_id" id="pf-payment-id" value="">
+    <input type="hidden" name="amount" id="pf-amount" value="0.00">
+    <input type="hidden" name="item_name" id="pf-item-name" value="Denim Selection Selection">
+
+    <div class="form-input-group">
+        <label for="client-name">Full Name</label>
+        <input type="text" name="name_first" id="client-name" required placeholder="John Doe">
+    </div>
+
+    <div class="form-input-group">
+        <label for="client-email">Email Address</label>
+        <input type="email" name="email_address" id="client-email" required placeholder="john@example.com">
+    </div>
+
+    <div class="form-input-group">
+        <label for="client-notes">Fit / Customization Notes</label>
+        <textarea id="client-notes" rows="4" placeholder="Any specific length alterations or style notes..."></textarea>
+    </div>
+
+    <button type="submit" class="submit-inquiry-btn">Proceed to Secure Payment</button>
+</form>
+
+            </section>
+
+        </div>
+
+    </div>
+
+    <script>
+const itemsListContainer = document.getElementById('checkout-items-list');
+const finalTotalDisplay = document.getElementById('checkout-final-total');
+
+const savedCartData = localStorage.getItem('presentationCart');
+let checkoutCart = savedCartData ? JSON.parse(savedCartData) : [];
+
+function loadCheckoutSummary() {
+    if (checkoutCart.length === 0) {
+        itemsListContainer.innerHTML = '<p class="empty-msg">No items selected.</p>';
+        return;
+    }
+
+    let calculatedTotal = 0;
+    let itemsDescription = [];
+
+    checkoutCart.forEach(item => {
+        calculatedTotal += (item.price * item.quantity);
+        itemsDescription.push(`${item.name} (Size ${item.size} x ${item.quantity})`);
+
+        const summaryRow = document.createElement('div');
+        summaryRow.classList.add('checkout-item-line');
+        summaryRow.innerHTML = `
+            <div class="item-desc">
+                <h4>${item.name}</h4>
+                <p>Size: ${item.size} — Qty: ${item.quantity}</p>
+            </div>
+            <span class="item-cost">R${(item.price * item.quantity).toFixed(2)}</span>
+        `;
+        itemsListContainer.appendChild(summaryRow);
+    });
+
+    finalTotalDisplay.textContent = `R${calculatedTotal.toFixed(2)}`;
+
+    document.getElementById('pf-amount').value = calculatedTotal.toFixed(2);
+    document.getElementById('pf-item-name').value = itemsDescription.join(', ');
+    document.getElementById('pf-payment-id').value = 'INV-' + Math.floor(Math.random() * 100000);
+}
+
+loadCheckoutSummary();
+
+document.getElementById('payment-form').addEventListener('submit', () => {
+    localStorage.removeItem('presentationCart');
+});
+
+    </script>
+</body>
+</html>
